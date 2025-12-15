@@ -1,0 +1,73 @@
+/* Card Styling */
+.contact-card {
+  background: #ffffff;
+  border-radius: 16px; /* Soft round corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); /* Very subtle, clean shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px); /* Lifts up on hover */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Avatar Styling */
+.avatar-circle {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+}
+
+/* Message Text */
+.message-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4a5568;
+}
+
+/* Reply Action Button */
+.btn-reply-action {
+  border-radius: 50px; /* Pill shape */
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-reply-action:hover {
+  transform: scale(1.05);
+}
+
+/* The Reply Box (The "Admin Answer" area) */
+.reply-box {
+  background-color: #f8f9fa; /* Light grey background */
+  border-left: 4px solid #0d6efd; /* Blue accent line on the left */
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+/* Success Badge (Bootstrap override for nicer colors) */
+.bg-success-subtle {
+  background-color: #d1e7dd;
+}
+.text-success {
+  color: #0f5132 !important;
+}
+
+/* Animation for the reply appearing */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

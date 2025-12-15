@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-center align-items-center vh-100 main-background">
+
+  <div class="card p-4 text-center reply-card">
+
+    <h4 class="mb-4 fw-bold text-secondary">Send Reply</h4>
+
+    <div class="mb-4">
+      <input type="text"
+             class="form-control styled-input"
+             placeholder="Type your reply..."
+             [(ngModel)]="message">
+    </div>
+
+    <div class="custom-alert mb-3 fade-in" *ngIf="messageEn && messageAr">
+      <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+      <div class="alert-content">
+        <small class="d-block text-danger fw-bold">{{ messageEn }}</small>
+        <small class="d-block text-secondary">{{ messageAr }}</small>
+      </div>
+    </div>
+
+    <button type="button"
+            class="btn btn-gradient w-100"
+            (click)="doRepliedMessage()">
+      Send Message <i class="fas fa-paper-plane ms-2"></i>
+    </button>
+
+  </div>
+
+</div>

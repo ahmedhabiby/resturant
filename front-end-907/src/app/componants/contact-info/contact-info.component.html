@@ -1,0 +1,48 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h3>Contact Us / تواصل معنا</h3>
+        </div>
+        <div class="card-body">
+
+          <div *ngIf="messageEn"
+               class="alert text-center"
+               [ngClass]="isSuccess ? 'alert-success' : 'alert-danger'">
+            <div>{{ messageEn }}</div>
+            <div>{{ messageAr }}</div>
+          </div>
+
+          <form (ngSubmit)="doContact()">
+
+            <div class="mb-3">
+              <label class="form-label">Name / الاسم</label>
+              <input type="text" class="form-control" name="name" [(ngModel)]="contact.name" placeholder="Enter your name">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email / البريد الإلكتروني</label>
+              <input type="email" class="form-control" name="email" [(ngModel)]="contact.email" placeholder="name@example.com">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Subject / الموضوع</label>
+              <input type="text" class="form-control" name="subject" [(ngModel)]="contact.subject" placeholder="Subject">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Message / الرسالة</label>
+              <textarea class="form-control" rows="5" name="message" [(ngModel)]="contact.message" placeholder="Write your message here..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" >
+              Send Message <i class="fa fa-paper-plane"></i>
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

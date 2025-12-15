@@ -1,0 +1,15 @@
+.message-box {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #ffefef;
+  border: 1px solid #ffb4b4;
+  color: #a40000;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.message-box p {
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,37 @@
+<div class="container mt-5" *ngFor="let con of contacts">
+
+  <div class="card contact-card mb-4">
+    <div class="card-body p-4">
+
+      <div class="d-flex align-items-center mb-3">
+
+        <div class="flex-grow-1">
+          <h5 class="mb-0 fw-bold text-dark">{{ con.name }}</h5>
+          <small class="text-muted">
+            <i class="fas fa-envelope me-1"></i> {{ con.email }}
+            <span class="mx-2">•</span>
+          </small>
+        </div>
+
+        <div class="d-none d-md-block">
+        </div>
+      </div>
+
+      <h6 class="fw-bold text-primary mb-2">
+        <span class="text-muted fw-normal">Subject:</span> {{ con.subject }}
+      </h6>
+
+      <div class="message-content">
+        <p class="text-secondary mb-0" style="line-height: 1.6;">
+          {{con.message
+          }}
+        </p>
+      </div>
+
+      <h6 class="fw-bold text-primary mb-2">
+        <span class="text-muted fw-normal">Replied:</span> {{ con.replayedMessage }}
+      </h6>
+
+    </div>
+  </div>
+</div>
