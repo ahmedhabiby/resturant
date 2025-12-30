@@ -17,7 +17,7 @@
       </div>
 
       <div  class="navbar-nav ms-auto py-0 pe-4">
-        <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a routerLink="/contact-info">Contact</a></div>
+        <div *ngIf="isUserLogin()&&!isUserAdmin()" class="nav-item nav-link active"><a routerLink="/contact-info">Contact</a></div>
         <div *ngIf="isUserLogin()" class="nav-item nav-link active"> </div>
         <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a routerLink="/chefs">Team</a></div>
         <div *ngIf="isUserLogin()" class="nav-item nav-link active"> </div>
@@ -36,20 +36,25 @@
           <div class="dropdown-menu m-0">
 
             <!-- Add Product Button -->
-            <button class="dropdown-item d-flex align-items-center" (click)="addProduct()">
+            <button  class="dropdown-item d-flex align-items-center" (click)="addProduct()">
               <i class="fas fa-plus me-2"></i>
               Add Product
             </button>
             <!-- All Contact Button -->
-            <button class="dropdown-item d-flex align-items-center"(click)="allContact()">
+            <button  class="dropdown-item d-flex align-items-center"(click)="allContact()">
               <i class="fas fa-users me-2"></i>
               All Contact
             </button>
 
             <!-- My Contact Button -->
-            <button class="dropdown-item d-flex align-items-center" (click)="myContact()">
+            <button *ngIf="!isUserAdmin()" class="dropdown-item d-flex align-items-center" (click)="myContact()">
               <i class="fas fa-user me-2"></i>
               My Contact
+            </button>
+            <!-- My Contact Button -->
+            <button *ngIf="!isUserAdmin()" class="dropdown-item d-flex align-items-center" (click)="myHistory()" >
+              <i class="fas fa-user me-2"></i>
+              History
             </button>
 
           </div>

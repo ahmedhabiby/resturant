@@ -2,6 +2,7 @@ package com.springboot.finalproject.controller;
 
 import com.springboot.finalproject.Dto.ContactInfoDto;
 import com.springboot.finalproject.Service.ContactInfoService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -12,8 +13,12 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 
-@Controller
+@RestController
 @CrossOrigin(origins = "http://localhost:4200")
+@Tag(
+        name = "ContactInfo Controller",
+        description = "ContactInfo Controller That Manges All APIs"
+)
 public class ContactInfoController {
     private ContactInfoService contactInfoService;
 

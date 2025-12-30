@@ -11,11 +11,8 @@ import lombok.Setter;
 @Setter
 @Entity
 @NoArgsConstructor
-public class ContactInfo {
+public class ContactInfo extends BaseEntity{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
     private String email;
     private String name;
     private String subject;

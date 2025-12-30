@@ -1,5 +1,6 @@
 package com.springboot.finalproject.Dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.springboot.finalproject.model.User1;
 import jakarta.persistence.GeneratedValue;
@@ -23,5 +24,6 @@ public class RoleDto {
     @NotNull(message = "role.code.notNull")
     @NotEmpty(message = "role.code.notEmpty")
     private String code;
+    @JsonIgnore
     private List<User1> user;
 }

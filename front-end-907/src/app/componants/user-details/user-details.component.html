@@ -1,0 +1,45 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h3>Contact Us / تواصل معنا</h3>
+        </div>
+        <div class="card-body">
+
+          <div *ngIf="messageEn"
+               class="alert text-center"
+               [ngClass]="isSuccess ? 'alert-success' : 'alert-danger'">
+            <div>{{ messageEn }}</div>
+            <div>{{ messageAr }}</div>
+          </div>
+
+          <form (ngSubmit)="saveUserDetails()">
+
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <input type="text" class="form-control" name="Address" [(ngModel)]="userDetails.address" placeholder="Enter your Address">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone Number   </label>
+              <input type="number" class="form-control" name="PhoneNumber" [(ngModel)]="userDetails.phoneNumber" placeholder="01001205993">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Age </label>
+              <input type="number" class="form-control" name="Age" [(ngModel)]="userDetails.age" placeholder="Age">
+            </div>
+
+
+
+            <button type="submit" class="btn btn-primary w-100" >
+              Send Details <i class="fa fa-paper-plane"></i>
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

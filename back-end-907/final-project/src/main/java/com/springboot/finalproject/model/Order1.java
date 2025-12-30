@@ -13,10 +13,8 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Order1 {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Order1 extends BaseEntity {
+
     private String code;
     private double totalPrice;
     private double totalNumber;

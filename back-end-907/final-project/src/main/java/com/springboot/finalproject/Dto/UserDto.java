@@ -1,5 +1,6 @@
 package com.springboot.finalproject.Dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.springboot.finalproject.model.ContactInfo;
 import com.springboot.finalproject.model.Order1;
@@ -31,6 +32,7 @@ public class UserDto {
     private String password;
 
     private UserDetails userDetails;
+    @JsonIgnore
     private List<Role1> role1s;
     private List<ContactInfo> contactInfos;
     private List<Order1> orders;

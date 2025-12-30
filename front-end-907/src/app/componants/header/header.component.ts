@@ -31,4 +31,13 @@ export class HeaderComponent {
   myContact(){
     this.router.navigateByUrl("/my-contact");
   }
+  isUserAdmin():boolean{
+    if(sessionStorage.getItem('userCode')=='ADMIN'){
+      return true;
+    }
+    return false;
+  }
+  myHistory(){
+    this.router.navigateByUrl("/history");
+  }
 }

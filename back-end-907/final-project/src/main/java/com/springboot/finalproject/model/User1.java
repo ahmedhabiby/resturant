@@ -13,14 +13,13 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class User1 {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class User1 extends BaseEntity {
+
     private String username;
     private String password;
     @OneToOne(mappedBy = "user",fetch = FetchType.EAGER)
     private UserDetails userDetails;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "user_role", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id"))
     private List<Role1> role1s;

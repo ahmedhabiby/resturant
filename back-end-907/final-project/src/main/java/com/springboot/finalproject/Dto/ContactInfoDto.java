@@ -16,6 +16,5 @@ public class ContactInfoDto {
     private String subject;
     @NotEmpty(message = "contactInfo.message.notEmpty")
     private String message;
-    @NotEmpty(message = "contactInfo.message.notEmpty")
     private String replayedMessage;
 }

@@ -3,6 +3,7 @@ package com.springboot.finalproject.controller;
 import com.springboot.finalproject.Dto.CategoryDto;
 import com.springboot.finalproject.Service.CategoryService;
 import com.springboot.finalproject.controller.CategoryVm.ResponseCategoryVm;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,10 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
+@Tag(
+        name = "Category Controller",
+        description = "Category Controller That Manges All APIs"
+)
 public class CategoryController {
     private final CategoryService  categoryService;
 

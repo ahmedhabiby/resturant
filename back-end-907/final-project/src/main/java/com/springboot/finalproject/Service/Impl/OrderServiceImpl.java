@@ -16,10 +16,14 @@ import com.springboot.finalproject.mapper.UserMapper;
 import com.springboot.finalproject.model.Order1;
 import com.springboot.finalproject.model.Product;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -64,6 +68,72 @@ public class OrderServiceImpl implements OrderService {
         orderRepo.save(order1);
         return new ResponseOrderVm(code,totalPrice,totalElements) ;
     }
+
+    @Override
+    public List<OrderDto> getOrdersFromDateToDate(LocalDateTime startDate, LocalDateTime endDate,int page,int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username=authentication.getName();
+        UserDto userDto=  userService.getUserByName(username);
+        Long userId=userDto.getId();
+        Pageable pageable=check(page,size);
+        Page<Order1> orders=orderRepo.getOrdersFromDateToDate(startDate,endDate,userId,pageable);
+        return orderMapper.toListDto(orders.getContent());
+    }
+
+    @Override
+    public List<OrderDto>  getOrdersByUserId(int page,int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username=authentication.getName();
+        UserDto userDto=  userService.getUserByName(username);
+        Long userId=userDto.getId();
+        Pageable pageable=check(page,size);
+        Page<Order1>orders=orderRepo.getOrdersByUserId(userId,pageable);
+        return orderMapper.toListDto(orders.getContent());
+    }
+
+    @Override
+    public List<OrderDto> getOrdersByCreatedAtThatOrderedAce(int page, int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username=authentication.getName();
+        UserDto userDto=  userService.getUserByName(username);
+        Long userId=userDto.getId();
+        Pageable pageable=check(page,size);
+        Page<Order1>orders=orderRepo.getOrdersByUserIdByAscending1(userId,pageable);
+        return orderMapper.toListDto(orders.getContent());
+    }
+
+    @Override
+    public List<OrderDto> getOrdersByCreatedAtThatOrderedDesc(int page, int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username=authentication.getName();
+        UserDto userDto=  userService.getUserByName(username);
+        Long userId=userDto.getId();
+        Pageable pageable=check(page,size);
+        Page<Order1>orders=orderRepo.getOrdersByUserIdByDescending1(userId,pageable);
+        return orderMapper.toListDto(orders.getContent());
+    }
+
+    @Override
+    public List<OrderDto> getOrdersByUpdatedAtThatOrderedAse(int page, int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username=authentication.getName();
+        UserDto userDto=  userService.getUserByName(username);
+        Long userId=userDto.getId();
+        Pageable pageable=check(page,size);
+        Page<Order1>orders=orderRepo.getOrdersByUserIdByAscending2(userId,pageable);
+        return orderMapper.toListDto(orders.getContent());
+    }
+
+    @Override
+    public List<OrderDto> getOrdersByUpdatedAtThatOrderedDesc(int page, int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username=authentication.getName();
+        UserDto userDto=  userService.getUserByName(username);
+        Long userId=userDto.getId();
+        Pageable pageable=check(page,size);
+        Page<Order1>orders=orderRepo.getOrdersByUserIdByDescending2(userId,pageable);
+        return orderMapper.toListDto(orders.getContent());    }
+
     private String getCode(Order1 order) {
         return "RES-" + order.getId();
     }
@@ -77,5 +147,9 @@ public class OrderServiceImpl implements OrderService {
             Double price = productsMap.get(orderVm.getId());
             return price * orderVm.getQuantity();
         }).sum();
+    }
+    private Pageable check(int page,int size){
+        if(page<1)throw new IllegalArgumentException("exception.general");
+        return (Pageable) PageRequest.of(page-1,size);
     }
 }

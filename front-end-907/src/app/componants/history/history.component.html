@@ -1,0 +1,123 @@
+<div class="tab-content container py-4">
+  <div id="tab-1" class="tab-pane fade show active">
+
+    <div class="row justify-content-center">
+
+      <div class="col-lg-8 mb-5">
+        <div class="filter-panel p-4">
+
+          <span class="form-label-custom">Date Range</span>
+          <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-5">
+              <div class="input-group input-group-solid">
+                <span class="input-group-text bg-light border-0"><i class="bi bi-calendar"></i> From</span>
+                <input type="date" class="form-control bg-light border-0" name="dateFrom" required #dateFrom>
+              </div>
+            </div>
+
+            <div class="col-md-5">
+              <div class="input-group input-group-solid">
+                <span class="input-group-text bg-light border-0"><i class="bi bi-calendar"></i> To</span>
+                <input type="date" class="form-control bg-light border-0" name="dateTo" required #dateTo>
+              </div>
+            </div>
+
+            <div class="col-md-2 d-grid">
+              <button type="submit" class="btn btn-gradient py-2" (click)="search(dateFrom.value, dateTo.value)">
+                Search
+              </button>
+            </div>
+          </div>
+
+          <hr class="text-muted opacity-25">
+
+          <div class="row align-items-center">
+            <div class="col-md-10">
+              <span class="form-label-custom">Sorting Preferences</span>
+              <div class="d-flex flex-wrap gap-2">
+
+                <div class="me-3">
+                  <input type="radio" class="btn-check-custom" name="sortField" id="sortCD" value="CD" #cd>
+                  <label class="btn-outline-custom" for="sortCD">Created Date (CD)</label>
+
+                  <input type="radio" class="btn-check-custom" name="sortField" id="sortUD" value="UD" #ud>
+                  <label class="btn-outline-custom" for="sortUD">Updated Date (UD)</label>
+                </div>
+
+                <div class="border-end mx-2 d-none d-md-block"></div>
+
+                <div class="ms-md-2">
+                  <input type="radio" class="btn-check-custom" name="sortDir" id="sortASC" value="ASC" #acs>
+                  <label class="btn-outline-custom" for="sortASC">Ascending</label>
+
+                  <input type="radio" class="btn-check-custom" name="sortDir" id="sortDESC" value="DESC" #desc checked>
+                  <label class="btn-outline-custom" for="sortDESC">Descending</label>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="col-md-2 d-grid mt-3 mt-md-0">
+              <button class="btn btn-outline-secondary btn-sm" (click)="doSort(cd.value, acs.value, ud.value, desc.value)">
+                Apply Sort
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+          <h6 class="text-muted fw-bold m-0">Search Results</h6>
+          <small class="text-muted">Showing page {{page}}</small>
+        </div>
+
+        <div *ngFor="let hist of history" class="card history-card mb-4">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+
+              <div class="col-md-8">
+                <div class="d-flex align-items-center mb-2">
+                  <span class="card-code me-3">{{ hist.code }}</span>
+                  <span class="badge-elements">
+                    <i class="bi bi-layers-fill me-1"></i> {{ hist.totalNumber }} Items
+                  </span>
+                </div>
+                <p class="text-muted small mb-0">
+                  Transaction details and historical data for this entry.
+                </p>
+              </div>
+
+              <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Total Value</small>
+                <div class="price-display">${{ hist.totalPrice }}</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-5 p-3 bg-white rounded-3 shadow-sm">
+          <ngb-pagination
+            [(page)]="page"
+            [pageSize]="size"
+            [maxSize]="5"
+            class="mb-0">
+          </ngb-pagination>
+
+          <div class="d-flex align-items-center gap-2">
+            <span class="small text-muted fw-bold">Rows:</span>
+            <select class="form-select form-select-sm border-0 bg-light" style="width: 70px;">
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

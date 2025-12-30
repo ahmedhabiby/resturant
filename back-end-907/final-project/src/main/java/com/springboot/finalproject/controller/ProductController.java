@@ -4,7 +4,13 @@ import com.springboot.finalproject.Dto.ProductDto;
 import com.springboot.finalproject.Repo.ProductRepo;
 import com.springboot.finalproject.Service.ProductService;
 import com.springboot.finalproject.controller.ProductVm.ResponseProductVm;
+import com.springboot.finalproject.exception.ExceptionResponse;
 import com.springboot.finalproject.model.Product;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -18,6 +24,10 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
+@Tag(
+        name = "Product Controller",
+        description = "Product Controller That Manges All APIs"
+)
 public class ProductController {
     private final ProductService productService;
     private final ProductRepo productRepo;
@@ -28,6 +38,22 @@ public class ProductController {
         this.productRepo = productRepo;
     }
 
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "201 created",
+                    description = "Product Created Successfully"
+            ),
+
+           @ApiResponse(
+
+                   responseCode = "500",
+                   description = "Internal Server Error",
+                   content = @Content(
+                         schema = @Schema( implementation = ExceptionResponse.class) 
+                   )
+    )
+}
+    )
     @PostMapping("/save/product")
     public ResponseEntity<ProductDto> saveProduct(@RequestBody @Valid ProductDto productDto) throws URISyntaxException {
     return ResponseEntity.created(new URI("/save/product")).body(productService.saveProduct(productDto))   ; }

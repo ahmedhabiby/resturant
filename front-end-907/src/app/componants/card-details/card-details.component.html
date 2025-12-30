@@ -1,4 +1,4 @@
-<section class="ftco-section" *ngFor="let it of items">
+<section class="ftco-section">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-6 text-center mb-4">
@@ -7,7 +7,6 @@
     </div>
     <div class="row">
       <div class="col-md-12">
-        <!--					<h3 class="h5 mb-4 text-center">Table Accordion</h3>-->
         <div class="table-wrap">
           <table class="table">
             <thead class="thead-primary">
@@ -19,15 +18,14 @@
               <th>ADD</th>
               <th>Quantity</th>
               <th>REMOVE</th>
-              <th>total</th>
+              <th>Total</th>
               <th>&nbsp;</th>
             </tr>
             </thead>
             <tbody>
-            <tr  class="alert" role="alert">
+            <tr *ngFor="let it of items" class="alert" role="alert">
               <td>
-                <label class="checkbox-wrap checkbox-primary">
-                </label>
+                <label class="checkbox-wrap checkbox-primary"></label>
               </td>
               <td>
                 <img class="img" src="../../../assets/img/{{it.image}}" />
@@ -58,17 +56,17 @@
                   </a>
                 </div>
               </td>
-              <td>${{ it.price*it.quantity }}</td>
+              <td>${{ it.price * it.quantity }}</td>
               <td>
-                <button type="button" class="close"  aria-label="Close" (click)="clearItems(it)">
+                <button type="button" class="close" aria-label="Close" (click)="clearItems(it)">
                   X
                 </button>
               </td>
             </tr>
-
             </tbody>
           </table>
-          <button type="button" class="btn btn-success col-12" *ngIf="it.quantity" (click)="addOrder()">Take Order</button>
+          <!-- Move button here, outside the *ngFor loop -->
+          <button type="button" class="btn btn-success col-12" *ngIf="items.length" (click)="addOrder()">Take Order</button>
         </div>
       </div>
     </div>

@@ -25,6 +25,8 @@ import { AddProductComponent } from './componants/add-product/add-product.compon
 import { AllContactComponent } from './componants/all-contact/all-contact.component';
 import { MyContactComponent } from './componants/my-contact/my-contact.component';
 import { RepliedMessageComponent } from './componants/replied-message/replied-message.component';
+import { UserDetailsComponent } from './componants/user-details/user-details.component';
+import { HistoryComponent } from './componants/history/history.component';
 
 // http://localhost:4200/
 export const routes: Routes = [
@@ -44,6 +46,10 @@ export const routes: Routes = [
   { path: 'all-contact', component: AllContactComponent, canActivate: [AuthGuard] },
   { path: 'my-contact', component: MyContactComponent, canActivate: [AuthGuard] },
   { path: 'replied/:id', component: RepliedMessageComponent, canActivate: [AuthGuard] },
+  { path: 'userDetails', component: UserDetailsComponent, canActivate: [AuthGuard] },
+  { path: 'history', component: HistoryComponent, canActivate: [AuthGuard] },
+
+
 
 
 
@@ -80,6 +86,8 @@ export const routes: Routes = [
     AllContactComponent,
     MyContactComponent,
     RepliedMessageComponent,
+    UserDetailsComponent,
+    HistoryComponent,
   ],
   imports: [
     RouterModule.forRoot(routes),

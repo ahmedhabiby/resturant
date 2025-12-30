@@ -7,10 +7,12 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
+
 @Getter
 @Setter
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ProductDto {
+public class ProductDto implements Serializable {
     private Long id;
     @NotNull(message = "product.name.notNull")
     @NotEmpty(message = "product.name.notEmpty")
